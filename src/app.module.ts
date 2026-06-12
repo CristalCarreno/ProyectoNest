@@ -3,6 +3,8 @@ import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { FoodsModule } from './foods/foods.module';
 import { TypeOrmModule } from '@nestjs/typeorm';
+import { UsersModule } from './users/users.module';
+import { AuthModule } from './auth/auth/auth.module';
 
 @Module({
   imports: [FoodsModule,
@@ -17,7 +19,11 @@ import { TypeOrmModule } from '@nestjs/typeorm';
       autoLoadEntities: true,
       synchronize: true,
       
-    })
+    }),
+
+    UsersModule,
+
+    AuthModule
   ],
   controllers: [AppController],
   providers: [AppService],
